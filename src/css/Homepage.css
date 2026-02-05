@@ -210,3 +210,16 @@ body {
 .product-card button:hover {
   background-color: #0056b3;
 }
+
+
+/* Recommendations Section */
+.recommendations {
+  padding: 0 40px 20px;
+}
+
+.recommendations h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #333;
+}

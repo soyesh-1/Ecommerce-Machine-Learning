@@ -5,8 +5,6 @@ import { useAuth } from '../context/AuthContext';
 import '../css/Login.css';
 
 const Login = () => {
-  console.log("Step 1: Login page component has rendered."); // <-- DEBUG LOG 1
-
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -15,29 +13,32 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Step 2: handleSubmit function was called."); // <-- DEBUG LOG 2
-
+    console.log('--- LOGIN ATTEMPT ---');
+    console.log('Step A: handleSubmit function in Login.jsx was called.');
     setLoading(true);
 
-    console.log("Step 3: Attempting to log in with:", { email, password }); // <-- DEBUG LOG 3
+    try {
+      console.log('Step B: Calling the login function from AuthContext...');
+      const success = await login(email, password);
+      console.log('Step E: The login function from context returned:', success);
 
-    const success = await login(email, password);
-    
-    console.log("Step 4: API call finished. Success:", success); // <-- DEBUG LOG 4
-
-
+      if (success) {
+        console.log('Step F: Login was successful, navigating to homepage.');
+        navigate('/');
+      } else {
+        console.log('Step F: Login failed. Error should be displayed.');
+      }
+    } catch (err) {
+      console.error('An unexpected error occurred in handleSubmit:', err);
+    }
 
     setLoading(false);
-    if (success) {
-      navigate('/');
-    }
   };
 
   return (
     <div className="login-container">
       <div className="login-box">
         <h2>Login to Your Account</h2>
-        {/* Make sure this form tag has the onSubmit handler */}
         <form onSubmit={handleSubmit}>
           <div className="input-group">
             <label>Email</label>
@@ -59,12 +60,15 @@ const Login = () => {
               required
             />
           </div>
-          {error && <p style={{ color: 'red', marginBottom: '10px' }}>{error}</p>}
+          {error && <p className="error-message">{error}</p>}
           <button type="submit" className="login-btn" disabled={loading}>
             {loading ? 'Logging in...' : 'Login'}
           </button>
         </form>
-        <p className="signup-link">
+        <p className="extra-link">
+          <Link to="/forgot-password">Forgot password?</Link>
+        </p>
+        <p className="extra-link">
           Don't have an account? <Link to="/signup">Sign up</Link>
         </p>
       </div>

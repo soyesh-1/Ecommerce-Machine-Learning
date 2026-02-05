@@ -1,85 +1,69 @@
 /* src/css/EsewaPaymentPage.css */
 .esewa-payment-page {
   width: 100%;
-  max-width: 800px;
+  max-width: 900px;
   margin: 2rem auto;
   padding: 2rem;
-  background-color: #fff;
-  border-radius: 10px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
   font-family: 'Segoe UI', sans-serif;
   color: #333;
+  background-color: #f8f9fa;
 }
 
 .esewa-payment-page.empty-payment {
   text-align: center;
   padding: 3rem;
+  background-color: #fff;
+  border-radius: 8px;
 }
-
 .empty-payment h2 {
   font-size: 1.8rem;
   margin-bottom: 1rem;
 }
 
-.empty-payment p {
-  font-size: 1rem;
-  margin-bottom: 1.5rem;
-}
-
 .payment-header {
   text-align: center;
-  margin-bottom: 2rem;
-  padding-bottom: 1rem;
-  border-bottom: 2px solid #f0f0f0;
+  margin-bottom: 2.5rem;
 }
-
 .payment-header h1 {
   font-size: 2.2rem;
   color: #2c3e50;
   margin-bottom: 0.5rem;
 }
-
 .payment-subheader {
   font-size: 1.1rem;
   color: #555;
 }
 
 .payment-details-container {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr;
   gap: 2rem;
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.07);
 }
 
 @media (min-width: 768px) {
   .payment-details-container {
-    flex-direction: row;
-    justify-content: space-between;
-  }
-  .qr-code-section {
-    flex-basis: 40%;
-  }
-  .payment-instructions-section {
-    flex-basis: 55%;
+    grid-template-columns: 1fr 1.5fr;
   }
 }
 
-.qr-code-section,
-.payment-instructions-section {
+.qr-code-section {
   padding: 1.5rem;
-  background-color: #f9fafb;
-  border-radius: 8px;
+  text-align: center;
   border: 1px solid #e7e7e7;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
-
-.qr-code-section h2,
-.payment-instructions-section h2 {
+.qr-code-section h2 {
   font-size: 1.5rem;
   color: #34495e;
   margin-bottom: 1.5rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid #dfe6e9;
 }
-
 .qr-image-wrapper {
   display: flex;
   justify-content: center;
@@ -90,142 +74,78 @@
   border: 1px dashed #ccc;
   border-radius: 6px;
 }
-
 .qr-image-wrapper img {
-  max-width: 100%;
+  width: 100%;
+  max-width: 250px;
   height: auto;
-  max-height: 280px; /* Control QR size */
-  border-radius: 4px;
 }
-
-.amount-to-pay {
-  text-align: center;
-  margin-top: 1rem;
-}
-
 .amount-to-pay h3 {
   font-size: 1.1rem;
   color: #555;
   margin-bottom: 0.25rem;
 }
-
 .total-amount-value {
   font-size: 1.8rem;
   font-weight: 700;
   color: #007bff;
 }
 
+.payment-instructions-section {
+  padding: 1.5rem;
+}
+.payment-instructions-section h2 {
+  font-size: 1.5rem;
+  color: #34495e;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 0.5rem;
+}
 .instructions-list {
   list-style-type: decimal;
-  margin-left: 1.5rem;
-  padding-left: 0.5rem;
+  margin-left: 1.2rem;
+  padding-left: 0.8rem;
   line-height: 1.8;
 }
-
 .instructions-list li {
   margin-bottom: 0.75rem;
   font-size: 1rem;
 }
-
 .instructions-list strong {
-  color: #d35400; /* Orange for emphasis */
+  color: #d35400;
 }
-
 .after-payment-info {
   margin-top: 2rem;
   padding: 1rem;
-  background-color: #e9f7ef; /* Light green background */
-  border-left: 4px solid #2ecc71; /* Green border */
+  background-color: #e9f7ef;
+  border-left: 4px solid #2ecc71;
   border-radius: 4px;
 }
-
-.after-payment-info h3 {
-  font-size: 1.1rem;
-  color: #27ae60; /* Darker green */
-  margin-bottom: 0.75rem;
-  display: flex;
-  align-items: center;
-}
-
-.after-payment-info h3 .fas {
-  margin-right: 0.5rem;
-  font-size: 1.2rem;
-}
-
-.after-payment-info p {
-  font-size: 0.95rem;
-  line-height: 1.6;
-  margin-bottom: 0.5rem;
-}
-
-.contact-email {
-  font-weight: 600;
-  color: #007bff;
-}
-
-.processing-note {
-  font-style: italic;
-  font-size: 0.9rem;
-  color: #7f8c8d;
-  margin-top: 0.75rem;
-}
+.after-payment-info h3 { font-size: 1.1rem; margin-bottom: 0.75rem; }
+.after-payment-info p { font-size: 0.95rem; line-height: 1.6; margin-bottom: 0.5rem; }
+.contact-email { font-weight: 600; color: #007bff; }
+.processing-note { font-style: italic; font-size: 0.9rem; color: #7f8c8d; }
 
 .payment-actions-footer {
   margin-top: 2.5rem;
   padding-top: 1.5rem;
-  border-top: 2px solid #f0f0f0;
+  border-top: 1px solid #eee;
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 1rem;
 }
 
-@media (min-width: 600px) {
-  .payment-actions-footer {
-    flex-direction: row;
-    justify-content: space-between;
-  }
-}
-
-
-.btn-success {
-  background-color: #28a745;
-  color: white;
-}
-.btn-success:hover {
-  background-color: #218838;
-}
-
-/* General Button Styles (ensure consistency) */
 .btn {
   padding: 0.75rem 1.5rem;
   border-radius: 6px;
   text-decoration: none;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.1s ease;
   border: none;
-  font-size: 1rem;
-  text-align: center;
-  min-width: 180px;
 }
-
-.btn:active {
-    transform: translateY(1px);
-}
-
-.btn-primary {
-  background-color: #007bff;
-  color: white;
-}
-.btn-primary:hover {
-  background-color: #0056b3;
-}
-
-.btn-secondary {
-  background-color: #6c757d;
-  color: white;
-}
-.btn-secondary:hover {
-  background-color: #5a6268;
-}
+.btn-success { background-color: #28a745; color: white; }
+.btn-success:hover { background-color: #218838; }
+.btn-secondary { background-color: #6c757d; color: white; }
+.btn-secondary:hover { background-color: #5a6268; }
+.btn-primary { background-color: #007bff; color: white; }

@@ -1,36 +1,74 @@
 // src/pages/EsewaPaymentPage.jsx
 import React from 'react';
 import { useCart } from '../context/CartContext';
-import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import '../css/EsewaPaymentPage.css';
-import esewaQrImageFile from '../assets/esewa.png'; 
-
 
 const EsewaPaymentPage = () => {
-  const { getCartTotal, cartItems, clearCart } = useCart();
+  const { cartItems, getCartTotal, clearCart } = useCart();
+  const { user } = useAuth(); // Get user for their token
   const navigate = useNavigate();
+  const location = useLocation(); // Get shipping info passed from checkout
+
+  // Get shippingInfo from the previous page's state
+  const { shippingInfo } = location.state || {};
+
   const totalAmount = getCartTotal();
+  const esewaQrCodeImageUrl = '/assets/esewa.png';
 
-  // Use the imported image
-  const esewaQrCodeImageUrl = esewaQrImageFile; // <--- ASSIGN THE IMPORTED IMAGE
+  // --- THIS IS THE NEW FUNCTION TO CREATE THE ORDER ---
+  const handlePlaceOrder = async () => {
+    try {
+      // 1. Prepare the order data
+      const orderData = {
+        orderItems: cartItems.map(item => ({
+          name: item.name,
+          qty: item.quantity,
+          image: item.image,
+          price: item.price,
+          id: item.id // The backend expects 'id' to create the product reference
+        })),
+        shippingInfo: shippingInfo,
+        totalPrice: totalAmount,
+        // Other fields like paymentInfo will be set by the backend
+      };
 
-  if (cartItems.length === 0 && totalAmount === 0) {
+      // 2. Send the order data to the backend API
+      const response = await fetch('http://localhost:5005/api/orders', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-auth-token': user.token, // Authorize the user
+        },
+        body: JSON.stringify(orderData),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || 'Failed to place order');
+      }
+
+      // 3. If successful, clear the cart and go to the success page
+      alert('Order placed successfully!');
+      clearCart();
+      navigate('/order-success');
+
+    } catch (error) {
+      console.error('Error placing order:', error);
+      alert(`Error: ${error.message}`);
+    }
+  };
+
+  if (!shippingInfo || cartItems.length === 0) {
     return (
       <div className="esewa-payment-page empty-payment">
-        <h2>No Order to Pay For</h2>
-        <p>Your cart is empty. Please add items to your cart before proceeding to payment.</p>
-        <Link to="/" className="btn btn-primary">Go to Homepage</Link>
+        <h2>Something went wrong</h2>
+        <p>Please start the checkout process again from your cart.</p>
+        <Link to="/cart" className="btn btn-primary">Go to Cart</Link>
       </div>
     );
   }
-
-  const handlePaymentConfirmed = () => {
-    alert(
-      `Payment Instructions:\n1. Scan the QR code with your eSewa app.\n2. Pay Rs. ${totalAmount.toLocaleString()}.\n3. After payment, please note your eSewa Transaction ID.\n4. Contact support@gadgetify.com with your Order ID and Transaction ID to confirm your order.\n\n(This is a simulation. Clicking OK will clear your cart and redirect you.)`
-    );
-    clearCart();
-    navigate('/order-success');
-  };
 
   return (
     <div className="esewa-payment-page">
@@ -38,12 +76,10 @@ const EsewaPaymentPage = () => {
         <h1>eSewa Payment</h1>
         <p className="payment-subheader">Complete your purchase by scanning the QR code.</p>
       </header>
-
       <div className="payment-details-container">
         <div className="qr-code-section">
           <h2>Scan to Pay with eSewa</h2>
           <div className="qr-image-wrapper">
-            {/* Use the esewaQrCodeImageUrl variable for the src attribute */}
             <img src={esewaQrCodeImageUrl} alt="eSewa QR Code" />
           </div>
           <div className="amount-to-pay">
@@ -51,42 +87,23 @@ const EsewaPaymentPage = () => {
             <p className="total-amount-value">Rs. {totalAmount.toLocaleString()}</p>
           </div>
         </div>
-
         <div className="payment-instructions-section">
           <h2>Payment Instructions</h2>
           <ol className="instructions-list">
             <li>Open your eSewa mobile application.</li>
             <li>Tap on the 'Scan & Pay' or QR icon.</li>
-            <li>Align your camera to scan the QR code displayed on this page.</li>
-            <li>
-              Verify the merchant name is "Gadgetify" (or your registered merchant name).
-            </li>
-            <li>
-              Enter the exact amount: <strong>Rs. {totalAmount.toLocaleString()}</strong>
-            </li>
-            <li>Complete the payment using your eSewa MPIN or fingerprint.</li>
+            <li>Scan the QR code and enter the exact amount.</li>
           </ol>
-
           <div className="after-payment-info">
-            <h3><i className="fas fa-exclamation-circle"></i> After Successful Payment:</h3>
-            <p>
-              Please take a screenshot of your payment confirmation or note down the
-              <strong> eSewa Transaction ID</strong>.
-            </p>
-            <p>
-              To confirm your order, please email your <strong>Order ID</strong> (you would typically generate this on the checkout page or backend) and your <strong>eSewa Transaction ID</strong> to:
-            </p>
-            <p className="contact-email">support@gadgetify.com</p>
-            <p className="processing-note">
-              Your order will be processed once payment is manually verified.
-            </p>
+            <h3>After Payment:</h3>
+            <p>Click the "Place Order" button below to confirm your order in our system.</p>
           </div>
         </div>
       </div>
-
       <footer className="payment-actions-footer">
-        <button onClick={handlePaymentConfirmed} className="btn btn-success btn-confirm-simulated">
-          I Have Paid (Simulated Confirmation)
+        {/* The button now calls handlePlaceOrder to create the order */}
+        <button onClick={handlePlaceOrder} className="btn btn-success">
+          I Have Paid (Place Order)
         </button>
         <Link to="/checkout" className="btn btn-secondary">Back to Checkout</Link>
       </footer>

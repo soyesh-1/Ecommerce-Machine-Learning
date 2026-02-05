@@ -2,8 +2,9 @@
 import React from 'react';
 import { useCart } from '../context/CartContext';
 import { Link } from 'react-router-dom';
-import '../css/CartPage.css'; // We'll create this CSS file next
+import '../css/CartPage.css';
 import { FaTrash, FaPlus, FaMinus } from 'react-icons/fa';
+import { getImageSrc, fallbackImage } from '../utils/image';
 
 const CartPage = () => {
   const { cartItems, removeFromCart, updateQuantity, getCartTotal, clearCart } = useCart();
@@ -31,8 +32,14 @@ const CartPage = () => {
         {cartItems.map(item => (
           <div key={item.id} className="cart-item">
             <div className="cart-item-image">
-              {/* Use a placeholder or actual image if available in item object */}
-              <img src={item.image || `https://placehold.co/100x100/e2e8f0/4a5568?text=${item.name.substring(0,10)}`} alt={item.name} />
+              {/* --- FIX: Correctly constructs the full URL for the image --- */}
+              <img
+                src={getImageSrc(item.image)}
+                alt={item.name}
+                onError={(e) => {
+                  e.currentTarget.src = fallbackImage;
+                }}
+              />
             </div>
             <div className="cart-item-details">
               <h3>{item.name}</h3>
@@ -65,7 +72,6 @@ const CartPage = () => {
         </div>
         <div className="cart-actions">
           <Link to="/" className="btn btn-secondary">Continue Shopping</Link>
-          {/* Link to Checkout page will be added later */}
           <Link to="/checkout" className="btn btn-primary">Proceed to Checkout</Link>
         </div>
       </footer>
