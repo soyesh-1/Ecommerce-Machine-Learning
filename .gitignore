@@ -1,1 +1,10 @@
 .env
+node_modules/
+.venv/
+uploads/
+python_recommender/venv/
+python_recommender/__pycache__/
+python_recommender/model/
+python_recommender/*.pkl
+python_recommender/interactions.csv
+python_recommender/products_map.json

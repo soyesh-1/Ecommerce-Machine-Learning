@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "Gadgetify_Backend",
+			"path": "."
+		},
+		{
+			"name": "Gadgetify_Frontend",
+			"path": "../Gadgetify_Frontend"
+		}
+	],
+	"settings": {}
+}
